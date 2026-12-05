@@ -1,6 +1,6 @@
 {
   "name": "venky-core",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Venky Core - Shared components, utilities, and types for Venky applications",
   "type": "module",
   "license": "UNLICENSED",

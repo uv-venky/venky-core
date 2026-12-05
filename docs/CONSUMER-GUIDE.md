@@ -8,8 +8,8 @@ This guide explains how to install **venky-core** in another Next.js repository 
 
 | Method | Example |
 |--------|---------|
-| GitHub git dependency | `"venky-core": "github:uv-venky/venky-core#v1.0.3"` |
-| GitHub Packages (npm) | `"venky-core": "1.0.3"` with `@uv-venky` registry |
+| GitHub git dependency | `"venky-core": "github:uv-venky/venky-core#v1.0.4"` |
+| GitHub Packages (npm) | `"venky-core": "1.0.4"` with `@uv-venky` registry |
 
 Use **pnpm 11** and **Node.js >= 24.13.0**. Align **Next** and **React** with venky-core peers (currently Next `16.4.6`, React `19.3.1`).
 
@@ -190,7 +190,7 @@ Server-only entry points ship **browser stubs** so accidental client imports fai
     "migrate": "tsx scripts/migrate run"
   },
   "dependencies": {
-    "venky-core": "github:uv-venky/venky-core#v1.0.3",
+    "venky-core": "github:uv-venky/venky-core#v1.0.4",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "dotenv": "17.4.2",
@@ -549,10 +549,20 @@ pnpm dev
 
 ## 10. Upgrading
 
-1. Bump the git tag or package version in `package.json`
+1. Bump the pin in the consumer `package.json` (example: `#v1.0.3` → `#v1.0.4`)
 2. `pnpm install` (approve new `allowBuilds` entry if prompted)
-3. `pnpm migrate`
-4. Smoke-test login, admin pages, `/api/ds`, `/api/health`
+3. If upgrading across the migration file renames (no more `wv_` in filenames), update tracked names in Postgres **before** migrate (or after deleting old rows and accepting a re-run on empty DBs only):
+
+```sql
+UPDATE core.uv_migrations SET name = 'user_activity' WHERE version = 20250524 AND name = 'wv_user_activity';
+UPDATE core.uv_migrations SET name = 'add_event_id_to_user_activity' WHERE version = 20250525 AND name = 'add_event_id_to_wv_user_activity';
+UPDATE core.uv_migrations SET name = 'logs' WHERE version = 20250525 AND name = 'wv_logs';
+UPDATE core.uv_migrations SET name = 'email_requests' WHERE version = 20250527 AND name = 'wv_email_requests';
+UPDATE core.uv_migrations SET name = 'roles' WHERE version = 20250606 AND name = 'wv_roles';
+```
+
+4. `pnpm migrate`
+5. Smoke-test login, admin pages, `/api/ds`, `/api/health`
 
 ---
 
@@ -601,12 +611,12 @@ repo1/
 │   ├── lib/server/init/        # initVenkyApp + ServerConfig
 │   └── components/sidebar/     # teams wrapping adminModules
 ├── pnpm-workspace.yaml
-└── package.json                # venky-core#v1.0.3
+└── package.json                # venky-core#v1.0.4
 ```
 
 Copy that shape when creating a new consumer. For step-by-step file snippets also see [CONSUMER.md](../CONSUMER.md) in the repo root.
 
 **Word documents:**
 
-- [venky-core-v1.0.1-consumer-guide.docx](./venky-core-v1.0.1-consumer-guide.docx) (content still valid; pin `v1.0.3`)
+- [venky-core-v1.0.1-consumer-guide.docx](./venky-core-v1.0.1-consumer-guide.docx) (content still valid; pin `v1.0.4`)
 - [venky-core-datasource-hooks.docx](./venky-core-datasource-hooks.docx) — PageLayout + table/search + useStoreHooks + actions/useQuery/WithActionData + sidebar + DS hooks
