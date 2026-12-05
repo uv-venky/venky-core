@@ -73,3 +73,6 @@ hf_cache
 /target
 /src/lib/core/server/native
 /.tmp-eject-typechecks
+
+# Word lock files
+~$*
