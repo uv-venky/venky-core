@@ -60,8 +60,11 @@ export const DEFAULT_LOGIN_LEGAL_NOTICE: LoginLegalNoticeConfig = {
 export interface LoginPageContentProps {
   /** Optional logo component for the login header. Defaults to VenkyLogo. */
   logo?: LoginLogoComponent;
-  /** Background image URL served from the consumer app public folder, e.g. `/images/login-bg.jpg`. */
-  backgroundImageUrl?: string;
+  /**
+   * Background image URL (e.g. `/images/bg.jpeg`).
+   * Defaults to the Venky V wallpaper. Pass `null` for CSS-only backdrop.
+   */
+  backgroundImageUrl?: string | null;
   /** Extra classes merged into the page backdrop (with default gradient or image layout). */
   backgroundClassName?: string;
   /** Extra classes on the outer page container. */

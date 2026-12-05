@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Venky">
+  <defs>
+    <linearGradient id="venky-v-gradient" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="10" fill="#0b0b12"/>
+  <path d="M8 6 L24 42 L40 6 L34 6 L24 30 L14 6 Z" fill="url(#venky-v-gradient)"/>
+</svg>

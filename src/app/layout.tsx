@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: APP_NAME,
     description: APP_DESCRIPTION,
     icons: {
-      icon: '/logo-mini.png',
+      icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
     },
   };
 }

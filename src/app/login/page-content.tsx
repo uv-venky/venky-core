@@ -6,7 +6,11 @@ import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { VenkyLogo } from './logo';
-import { getLoginPageBackgroundClass, getLoginPageBackgroundStyle } from './login-page-background';
+import {
+  DEFAULT_LOGIN_BACKGROUND_IMAGE_URL,
+  getLoginPageBackgroundClass,
+  getLoginPageBackgroundStyle,
+} from './login-page-background';
 import {
   DEFAULT_LOGIN_TABS,
   type LoginLegalNoticeConfig,
@@ -97,7 +101,7 @@ function LoginTabs({ tabs, legalNotice }: { tabs: LoginTabConfig[]; legalNotice?
 
 export function LoginPageContent({
   logo: LogoComponent = VenkyLogo,
-  backgroundImageUrl,
+  backgroundImageUrl = DEFAULT_LOGIN_BACKGROUND_IMAGE_URL,
   backgroundClassName,
   className,
   tabs = DEFAULT_LOGIN_TABS,

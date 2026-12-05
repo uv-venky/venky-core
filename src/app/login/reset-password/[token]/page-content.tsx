@@ -2,7 +2,11 @@
 
 import { cn } from '@/lib/utils';
 import { VenkyLogo } from '../../logo';
-import { getLoginPageBackgroundClass, getLoginPageBackgroundStyle } from '../../login-page-background';
+import {
+  DEFAULT_LOGIN_BACKGROUND_IMAGE_URL,
+  getLoginPageBackgroundClass,
+  getLoginPageBackgroundStyle,
+} from '../../login-page-background';
 import type { LoginPageContentProps } from '../../login-page-types';
 import { NewPasswordForm } from '@/components/new-password-form';
 import { isValidPasswordResetToken } from '../actions';
@@ -17,7 +21,7 @@ import { showError } from '@/components/core/common/Notification';
 export function ResetPasswordPageContent({
   token,
   logo: LogoComponent = VenkyLogo,
-  backgroundImageUrl,
+  backgroundImageUrl = DEFAULT_LOGIN_BACKGROUND_IMAGE_URL,
   backgroundClassName,
   className,
 }: { token: string } & LoginPageContentProps) {

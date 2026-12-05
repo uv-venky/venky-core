@@ -88,6 +88,7 @@ export type {
 export { DEFAULT_LOGIN_TABS, DEFAULT_LOGIN_LEGAL_NOTICE } from '@/app/login/login-page-types';
 export {
   DEFAULT_LOGIN_BACKGROUND_CLASS,
+  DEFAULT_LOGIN_BACKGROUND_IMAGE_URL,
   getLoginPageBackgroundClass,
   getLoginPageBackgroundStyle,
 } from '@/app/login/login-page-background';
