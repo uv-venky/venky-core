@@ -490,6 +490,8 @@ Add your own product teams alongside Administration.
 
 Define DS in `src/lib/server/ds/defs` and pass them in `ServerConfig.dataSources`. They merge with core DataSources.
 
+List page, `useStoreHooks`, actions/`useQuery`/`WithActionData`, sidebar teams, and DataSource hooks: see [DATASOURCE-HOOKS.md](./DATASOURCE-HOOKS.md) and [venky-core-datasource-hooks.docx](./venky-core-datasource-hooks.docx).
+
 ### Custom actions
 
 ```ts
@@ -604,4 +606,7 @@ repo1/
 
 Copy that shape when creating a new consumer. For step-by-step file snippets also see [CONSUMER.md](../CONSUMER.md) in the repo root.
 
-**Word document:** [venky-core-v1.0.1-consumer-guide.docx](./venky-core-v1.0.1-consumer-guide.docx) (content still valid; pin `v1.0.3`)
+**Word documents:**
+
+- [venky-core-v1.0.1-consumer-guide.docx](./venky-core-v1.0.1-consumer-guide.docx) (content still valid; pin `v1.0.3`)
+- [venky-core-datasource-hooks.docx](./venky-core-datasource-hooks.docx) — PageLayout + table/search + useStoreHooks + actions/useQuery/WithActionData + sidebar + DS hooks
