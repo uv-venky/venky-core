@@ -1,8 +1,12 @@
 # Consuming venky-core in a Next.js App
 
-Step-by-step guide for building a **consumer application** that installs venky-core from GitHub, wires server bootstrapping, API routes, database migrations, and UI pages — without a local venky-core checkout.
+Step-by-step checklist for building a **consumer application** that installs venky-core from GitHub, wires server bootstrapping, API routes, database migrations, and UI pages — without a local venky-core checkout.
 
-**Latest release:** [v0.4.2](https://github.com/uv-venky/venky-core/releases/tag/v0.4.2)
+For a fuller guide (feature catalog, architecture, extending DataSources/jobs), see **[docs/CONSUMER-GUIDE.md](./docs/CONSUMER-GUIDE.md)**.
+
+**Recommended pin:** `github:uv-venky/venky-core#v1.0.1` (or newer). Prefer tags that ship a pre-built `dist/`.
+
+Peers: **Next `16.4.6`**, **React `19.3.1`**.
 
 A working reference implementation lives in the **repo1** consumer app (same patterns as documented here).
 
@@ -77,7 +81,7 @@ Add venky-core and its **peer dependencies** to `package.json`:
 ```json
 {
   "dependencies": {
-    "venky-core": "github:uv-venky/venky-core#v0.4.2",
+    "venky-core": "github:uv-venky/venky-core#v1.0.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "dotenv": "17.4.2",
@@ -540,7 +544,7 @@ Set admin credentials in your app's `config/default.yml` under `init.admin`.
 
 1. Update the git ref in `package.json`:
    ```json
-   "venky-core": "github:uv-venky/venky-core#v0.4.3"
+   "venky-core": "github:uv-venky/venky-core#v1.0.1"
    ```
 2. Run `pnpm install`.
 3. If pnpm reports a new `allowBuilds` entry, approve it in `pnpm-workspace.yaml`.
@@ -601,6 +605,10 @@ Ensure `turbopack.root` and `outputFileTracingRoot` in `next.config.ts` point to
 1. Confirm `dist/` exists: `node_modules/venky-core/dist/venky-exports/core/ui/index.js`
 2. Confirm migrations ran: `pnpm migrate`
 3. Check server logs for the first database error
+
+### Invalid username and/or password
+
+Login authenticates by **`user_name`**, not email. The init admin created from `config.init.admin` has username **`admin`**. Use `admin` + the configured password — not `admin@…`.
 
 ---
 

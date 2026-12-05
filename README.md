@@ -9,9 +9,8 @@ video, SSO, Google auth, mobile auth, and AI features.
 
 ## Consumer guide
 
-**[CONSUMER.md](./CONSUMER.md)** — step-by-step guide for building a Next.js app
-that installs venky-core from GitHub (dependencies, pnpm, migrations, API routes,
-proxy, troubleshooting).
+- **[docs/CONSUMER-GUIDE.md](./docs/CONSUMER-GUIDE.md)** — how to use venky-core as a package (features, exports, wiring, extending, troubleshooting). Reference consumer: `repo1`.
+- **[CONSUMER.md](./CONSUMER.md)** — shorter step-by-step install checklist (GitHub install, paths, routes, migrations).
 
 ## Installation
 
@@ -74,5 +73,5 @@ pnpm test
 
 ## Repository
 
-- **Package:** `venky-core@0.1.0`
+- **Package:** `venky-core`
 - **Git:** https://github.com/uv-venky/venky-core.git
