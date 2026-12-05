@@ -8,8 +8,8 @@ This guide explains how to install **venky-core** in another Next.js repository 
 
 | Method | Example |
 |--------|---------|
-| GitHub git dependency | `"venky-core": "github:uv-venky/venky-core#v1.0.1"` |
-| GitHub Packages (npm) | `"venky-core": "1.0.1"` with `@uv-venky` registry |
+| GitHub git dependency | `"venky-core": "github:uv-venky/venky-core#v1.0.3"` |
+| GitHub Packages (npm) | `"venky-core": "1.0.3"` with `@uv-venky` registry |
 
 Use **pnpm 11** and **Node.js >= 24.13.0**. Align **Next** and **React** with venky-core peers (currently Next `16.4.6`, React `19.3.1`).
 
@@ -190,7 +190,7 @@ Server-only entry points ship **browser stubs** so accidental client imports fai
     "migrate": "tsx scripts/migrate run"
   },
   "dependencies": {
-    "venky-core": "github:uv-venky/venky-core#v1.0.1",
+    "venky-core": "github:uv-venky/venky-core#v1.0.3",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "dotenv": "17.4.2",
@@ -599,9 +599,9 @@ repo1/
 │   ├── lib/server/init/        # initVenkyApp + ServerConfig
 │   └── components/sidebar/     # teams wrapping adminModules
 ├── pnpm-workspace.yaml
-└── package.json                # venky-core#v1.0.1
+└── package.json                # venky-core#v1.0.3
 ```
 
 Copy that shape when creating a new consumer. For step-by-step file snippets also see [CONSUMER.md](../CONSUMER.md) in the repo root.
 
-**Word document:** [venky-core-v1.0.1-consumer-guide.docx](./venky-core-v1.0.1-consumer-guide.docx)
+**Word document:** [venky-core-v1.0.1-consumer-guide.docx](./venky-core-v1.0.1-consumer-guide.docx) (content still valid; pin `v1.0.3`)

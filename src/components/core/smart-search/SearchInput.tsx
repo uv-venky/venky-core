@@ -24,7 +24,15 @@ interface Props<T extends object> {
 }
 
 export function SearchInput<T extends object>(props: Props<T>) {
-  const { readOnly, placeholder, stickyFilters, excludeStickyFilters, searchInputMode, focusInputToken = 0 } = props;
+  const {
+    readOnly,
+    placeholder,
+    nlPlaceholder,
+    stickyFilters,
+    excludeStickyFilters,
+    searchInputMode,
+    focusInputToken = 0,
+  } = props;
   const searchInputRef = useRef<HTMLInputElement>(null);
   const prevSearchInputModeRef = useRef(searchInputMode);
   const state = useSmartSearchState<T>();
@@ -50,7 +58,17 @@ export function SearchInput<T extends object>(props: Props<T>) {
   }
 
   if (searchInputMode === 'nl' && !readOnly) {
-    return null;
+    return (
+      <div className="search-input relative flex max-w-full flex-1 items-center gap-1">
+        <input
+          data-testid="nl-search-input"
+          type="text"
+          ref={searchInputRef}
+          className="w-full min-w-0 flex-1 border-none bg-transparent p-0 text-sm focus:border-none focus:shadow-none focus:ring-0"
+          placeholder={nlPlaceholder ?? 'Describe what you want to find...'}
+        />
+      </div>
+    );
   }
 
   return !state.activeView || state.showFilters || props.readOnly ? (

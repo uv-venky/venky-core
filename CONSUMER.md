@@ -4,7 +4,7 @@ Step-by-step checklist for building a **consumer application** that installs ven
 
 For a fuller guide (feature catalog, architecture, extending DataSources/jobs), see **[docs/CONSUMER-GUIDE.md](./docs/CONSUMER-GUIDE.md)**.
 
-**Recommended pin:** `github:uv-venky/venky-core#v1.0.1` (or newer). Prefer tags that ship a pre-built `dist/`.
+**Recommended pin:** `github:uv-venky/venky-core#v1.0.3` (or newer). Prefer tags that ship a pre-built `dist/`.
 
 Peers: **Next `16.4.6`**, **React `19.3.1`**.
 
@@ -81,7 +81,7 @@ Add venky-core and its **peer dependencies** to `package.json`:
 ```json
 {
   "dependencies": {
-    "venky-core": "github:uv-venky/venky-core#v1.0.1",
+    "venky-core": "github:uv-venky/venky-core#v1.0.3",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "dotenv": "17.4.2",
@@ -544,7 +544,7 @@ Set admin credentials in your app's `config/default.yml` under `init.admin`.
 
 1. Update the git ref in `package.json`:
    ```json
-   "venky-core": "github:uv-venky/venky-core#v1.0.1"
+   "venky-core": "github:uv-venky/venky-core#v1.0.3"
    ```
 2. Run `pnpm install`.
 3. If pnpm reports a new `allowBuilds` entry, approve it in `pnpm-workspace.yaml`.
